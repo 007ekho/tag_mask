@@ -1,0 +1,187 @@
+{
+  "version": 4,
+  "terraform_version": "1.14.1",
+  "serial": 32,
+  "lineage": "9433dc0a-8423-6443-42ec-0814695226a5",
+  "outputs": {
+    "tagged_objects": {
+      "value": {
+        "crm_email": [
+          "\"PROD_CORE_DB\".\"CRM\".\"CUSTOMERS\".\"EMAIL\""
+        ]
+      },
+      "type": [
+        "object",
+        {
+          "crm_email": [
+            "tuple",
+            [
+              "string"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "resources": [
+    {
+      "module": "module.tag_associations",
+      "mode": "managed",
+      "type": "snowflake_tag_association",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/snowflakedb/snowflake\"]",
+      "instances": [
+        {
+          "index_key": "crm_email",
+          "schema_version": 1,
+          "attributes": {
+            "id": "\"GOVERNANCE\".\"TAG_SCHEMA\".\"PII_TYPE\"|EMAIL|COLUMN",
+            "object_identifiers": [
+              "\"PROD_CORE_DB\".\"CRM\".\"CUSTOMERS\".\"EMAIL\""
+            ],
+            "object_type": "COLUMN",
+            "skip_validation": true,
+            "tag_id": "\"GOVERNANCE\".\"TAG_SCHEMA\".\"PII_TYPE\"",
+            "tag_value": "EMAIL",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo0MjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInJlYWQiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "ephemeral.vault_kv_secret_v2.snowflake",
+            "module.tags.snowflake_tag.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.tags",
+      "mode": "managed",
+      "type": "snowflake_tag",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/snowflakedb/snowflake\"]",
+      "instances": [
+        {
+          "index_key": "PII_TYPE",
+          "schema_version": 1,
+          "attributes": {
+            "allowed_values": null,
+            "comment": "Classifies personal data; drives tag-based masking.",
+            "database": "GOVERNANCE",
+            "fully_qualified_name": "\"GOVERNANCE\".\"TAG_SCHEMA\".\"PII_TYPE\"",
+            "id": "\"GOVERNANCE\".\"TAG_SCHEMA\".\"PII_TYPE\"",
+            "masking_policies": [],
+            "name": "PII_TYPE",
+            "no_allowed_values": null,
+            "on_conflict": [],
+            "ordered_allowed_values": [
+              "NATIONAL_ID",
+              "DOB",
+              "EMAIL",
+              "PHONE",
+              "NAME"
+            ],
+            "propagate": "NONE",
+            "schema": "TAG_SCHEMA",
+            "show_output": [
+              {
+                "allowed_values": [
+                  "DOB",
+                  "EMAIL",
+                  "NAME",
+                  "NATIONAL_ID",
+                  "PHONE"
+                ],
+                "comment": "Classifies personal data; drives tag-based masking.",
+                "created_on": "2026-12-05 19:06:06.183 -0800 PST",
+                "database_name": "GOVERNANCE",
+                "name": "PII_TYPE",
+                "on_conflict": "",
+                "owner": "TF_DATA_ROLE",
+                "owner_role_type": "ROLE",
+                "propagate": "NONE",
+                "schema_name": "TAG_SCHEMA"
+              }
+            ],
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInJlYWQiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "ephemeral.vault_kv_secret_v2.snowflake"
+          ]
+        }
+      ]
+    }
+  ],
+  "check_results": [
+    {
+      "object_kind": "var",
+      "config_addr": "module.tags.var.schema",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "module.tags.var.schema",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "module.tags.var.tags",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "module.tags.var.tags",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "module.tag_associations.var.tag_database",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "module.tag_associations.var.tag_database",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "module.tag_associations.var.tag_schema",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "module.tag_associations.var.tag_schema",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "module.tag_associations.var.assignments",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "module.tag_associations.var.assignments",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "module.tags.var.database",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "module.tags.var.database",
+          "status": "pass"
+        }
+      ]
+    }
+  ]
+}
